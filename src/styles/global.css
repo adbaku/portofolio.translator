@@ -4776,3 +4776,19 @@ p {
 		aspect-ratio: 0.95;     /* sebelumnya 0.84, kartu jadi lebih pendek */
 	}
 }
+
+/* Pill project: teks dan badge lebih besar */
+.work-detail__pill {
+	min-height: 2.5rem;        /* sebelumnya 1.85rem */
+	padding: 0.55rem 1.4rem;   /* sebelumnya 0.35rem 1rem */
+	font-size: 1.05rem;        /* sebelumnya 0.825rem */
+}
+
+/* HP: sedikit lebih kecil agar tidak terlalu dominan */
+@media (max-width: 560px) {
+	.work-detail__pill {
+		min-height: 2.2rem;
+		padding: 0.45rem 1.15rem;
+		font-size: 0.95rem;
+	}
+}

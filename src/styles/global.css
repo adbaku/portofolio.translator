@@ -4740,7 +4740,7 @@ p {
 /* Desktop: perkecil skala seluruh website */
 @media (min-width: 961px) {
 	html {
-		font-size: 87.5%;   /* 14px, sebelumnya 16px (100%) */
+		font-size: 100%;   /* 14px, sebelumnya 16px (100%) */
 	}
 }
 

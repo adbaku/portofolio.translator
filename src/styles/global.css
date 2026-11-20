@@ -21,7 +21,7 @@
 	--font-weight-semibold: 600;
 	--font-weight-bold: 700;
 	/* Shared section/nav width — use for Header and all future sections */
-	--container-max: 1440px;
+	--container-max: 1200px;
 	--container-pad-x: clamp(1.25rem, 4vw, 3.5rem);
 }
 
@@ -4790,5 +4790,12 @@ p {
 		min-height: 2.2rem;
 		padding: 0.45rem 1.15rem;
 		font-size: 0.95rem;
+	}
+}
+
+/* Desktop: margin kiri-kanan lebih besar */
+@media (min-width: 961px) {
+	:root {
+		--container-pad-x: clamp(3rem, 7vw, 8rem);
 	}
 }

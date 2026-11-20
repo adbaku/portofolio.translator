@@ -4503,7 +4503,7 @@ p {
 /* Standardize the work metadata copy across all project detail pages. */
 @media (min-width: 961px) {
 	.work-detail__meta p {
-		font-size: 1.125rem;
+		font-size: clamp(1.25rem, 1.8vw, 1.5rem);
 	}
 }
 
@@ -4762,4 +4762,17 @@ p {
 	.about-hero__socials { grid-row: 1; }
 	.about-hero__location { grid-row: 2; }
 	.about-hero__scroll { grid-row: 3; }
+}
+
+/* Services (desktop): deskripsi lebih besar dan dekat dengan judul */
+@media (min-width: 961px) {
+	.services__outline p {
+		margin: 1rem 0 0;       /* jarak tetap di bawah judul */
+		font-size: 1.2rem;      /* sebelumnya ±1.03rem */
+		line-height: 1.45;
+	}
+
+	.services__card-frame {
+		aspect-ratio: 0.95;     /* sebelumnya 0.84, kartu jadi lebih pendek */
+	}
 }

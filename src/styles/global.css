@@ -4726,3 +4726,15 @@ p {
 .language-picker:after{content:'⌄';position:absolute;right:11px;top:50%;transform:translateY(-55%);pointer-events:none}
 .language-picker option{color:var(--palette-ink);background:var(--palette-cream)}
 @media(max-width:560px){.site-header__nav-actions{gap:7px}.language-picker select{padding:8px 25px 8px 10px;font-size:10px}}
+
+@media (max-width: 560px) {
+	.about-hero__title > span {
+		white-space: normal;
+	}
+
+	.about-hero__title {
+		font-size: clamp(2.1rem, 9vw, 2.9rem);
+	}
+}
+
+

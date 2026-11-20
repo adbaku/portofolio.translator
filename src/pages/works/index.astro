@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import Footer from '../../components/Footer.astro';
+import SiteNavbar from '../../components/SiteNavbar.astro';
+const projects = [
+	{ title: 'Bagikuy', category: 'Subtitle Translator', categoryKey: 'work-category-1', image: '/images/works/project-01.jpg', href: '/works/work-01' },
+	{ title: 'Kakkofun', category: 'Subtitle Timecoder', categoryKey: 'work-category-2', image: '/images/works/project-02.jpg', href: '/works/work-02' },
+	{ title: 'Nuansa', category: 'Editorial Design', categoryKey: 'work-category-3', image: '/images/works/project-03.jpg', href: '/works/work-03' },
+] as const;
+---
+<BaseLayout title="Selected Works" description="Selected subtitle translation, timecoding, and editorial design projects by Adiyoso Bagus Kumolo.">
+	<main class="works-directory">
+		<SiteNavbar />
+		<section class="works-directory__content container" aria-labelledby="works-directory-title">
+			<header class="works-directory__header">
+				<p class="works-directory__period"><span>(</span>2023/26<span>©)</span></p>
+				<h1 id="works-directory-title" data-i18n="directory-title">Selected <strong>Works</strong></h1>
+				<p data-i18n="directory-desc">Subtitle translation, subtitle timecoding, and editorial design projects.</p>
+			</header>
+			<div class="works-directory__grid">
+				{projects.map((project) => (
+					<a class="works__card" href={project.href} aria-label={`View ${project.title} project`}>
+						<div class="works__browser">
+							<img class="works__browser-frame" src="/images/works/work-browser.svg" alt="" width="410" height="350" aria-hidden="true" />
+							<div class="works__project-media" aria-hidden="true"><div class="works__project-image" style={`background-image: url('${project.image}')`}></div></div>
+							<span class="works__project-name" data-i18n={project.categoryKey}>{project.category}</span>
+							<span class="works__project-arrow" aria-hidden="true"><img src="/images/works/work-arrow.png" alt="" width="73" height="50" /></span>
+						</div>
+					</a>
+				))}
+			</div>
+		</section>
+	</main>
+	<CallToAction />
+	<Footer />
+</BaseLayout>

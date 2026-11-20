@@ -1,0 +1,22 @@
+---
+const experiences = [
+	{ period: '2026 — Present', role: 'Subtitle Translator', roleKey: 'exp-role-1', company: 'Bagikuy', description: 'Translated and localized Japanese audio and dialogue into natural, contextually accurate Indonesian subtitles for Japanese films and television dramas.', descKey: 'exp-desc-1' },
+	{ period: '2023 — 2025', role: 'Field Production Assistant', roleKey: 'exp-role-2', company: 'PT. Tunas Agro Persada', description: 'Oversaw farm operations and delegated tasks to workers to help ensure smooth daily operations.', descKey: 'exp-desc-2' },
+	{ period: '2023', role: 'Administration Staff', roleKey: 'exp-role-3', company: 'CV. Bangkam Mustika Semesta', description: 'Managed office administration, including cooperation proposal letters, invoices, and related documents.', descKey: 'exp-desc-3' },
+];
+---
+<section class="about-experience" aria-labelledby="about-experience-heading">
+	<div class="about-experience__inner">
+		<h2 class="about-experience__title" id="about-experience-heading"><span data-i18n="experience-title">My Experience</span></h2>
+		<ol class="about-experience__list">
+			{experiences.map((experience) => (
+				<li class="about-experience__item">
+					<p class="about-experience__period"><span aria-hidden="true">✱</span>{experience.period}</p>
+					<p class="about-experience__role" data-i18n={experience.roleKey}>{experience.role}</p>
+					<p class="about-experience__company">{experience.company}</p>
+					<p class="about-experience__description" data-i18n={experience.descKey}>{experience.description}</p>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import SiteNavbar from '../components/SiteNavbar.astro';
+
+const licenseSources = [
+	{
+		title: 'Images',
+		description:
+			'Demo imagery used in the original template comes from Magnific. Review the attribution and license terms before reusing or redistributing these assets in a client project.',
+		label: 'Magnific',
+		href: 'https://www.magnific.com/ai/docs/licenses-attribution',
+	},
+	{
+		title: 'Fonts',
+		description:
+			'This portfolio uses Albert Sans throughout the template. Review the font license before redistributing the typeface outside this template package.',
+		label: 'Albert Sans',
+		href: 'https://fonts.google.com/specimen/Albert+Sans/license?preview.script=Latn',
+	},
+	{
+		title: 'Icons',
+		description:
+			'Interface icons in the demo are sourced from Remix Icon. Confirm the license terms before using them in commercial or redistributed work.',
+		label: 'Remix Icon',
+		href: 'https://remixicon.com/license',
+	},
+] as const;
+---
+
+<BaseLayout title="Licenses" description="Credits and license information for portfolio assets.">
+	<main class="licenses-page">
+		<SiteNavbar />
+
+		<section class="licenses-page__content container" aria-labelledby="licenses-title">
+			<header class="licenses-page__header">
+				<p class="licenses-page__eyebrow">Legal Information</p>
+				<h1 id="licenses-title">Licensing</h1>
+				<p>
+					The original template includes demo images, typefaces, and icons for preview purposes. Credits and
+					license links for these assets are listed below so you can review terms before
+					customizing the template.
+				</p>
+			</header>
+
+			<div class="licenses-page__sources">
+				{
+					licenseSources.map((source) => (
+						<section class="licenses-page__source" aria-labelledby={`license-${source.title.toLowerCase()}`}>
+							<h2 id={`license-${source.title.toLowerCase()}`}>{source.title}</h2>
+							<p>{source.description}</p>
+							<a
+								class="licenses-page__link site-footer__slide-link"
+								href={source.href}
+								target="_blank"
+								rel="noreferrer"
+							>
+								<span class="site-footer__link-clip">
+									<span class="site-footer__link-track">
+										<span class="site-footer__link-text">{source.label} ↗</span>
+										<span
+											class="site-footer__link-text site-footer__link-text--accent"
+											aria-hidden="true"
+										>
+											{source.label} ↗
+										</span>
+									</span>
+								</span>
+							</a>
+						</section>
+					))
+				}
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</BaseLayout>

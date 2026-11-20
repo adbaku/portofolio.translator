@@ -1,0 +1,22 @@
+---
+interface Props { class?: string; }
+const { class: className = '' } = Astro.props;
+const navClass = ['site-header__bar', 'container', className].filter(Boolean).join(' ');
+---
+<nav class={navClass} aria-label="Primary navigation">
+	<a class="site-header__logo" href="/" aria-label="Adi home">
+		<span class="site-header__logo-track">
+			<span class="site-header__logo-text">Adiyoso©</span>
+			<span class="site-header__logo-text site-header__logo-text--accent" aria-hidden="true">Adiyoso©</span>
+		</span>
+	</a>
+	<div class="site-header__nav-actions">
+		<label class="language-picker" aria-label="Choose language">
+			<select data-language-select aria-label="Choose language">
+				<option value="en" selected>ENG</option>
+				<option value="id">IDN</option>
+			</select>
+		</label>
+		<a class="site-header__cta" href="/contact" data-i18n="nav-contact">Get in Touch</a>
+	</div>
+</nav>

@@ -1,0 +1,78 @@
+---
+const projects = [
+	{ title: 'Bagikuy', category: 'Subtitle Translator', categoryKey: 'work-category-1', image: '/images/works/project-01.jpg', href: '/works/work-01' },
+	{ title: 'Kakkofun', category: 'Subtitle Timecoder', categoryKey: 'work-category-2', image: '/images/works/project-02.jpg', href: '/works/work-02' },
+	{ title: 'Nuansa', category: 'Editorial Design', categoryKey: 'work-category-3', image: '/images/works/project-03.jpg', href: '/works/work-03' },
+] as const;
+---
+<section class="works" aria-labelledby="works-heading">
+	<div class="works__layout container">
+		<div class="works__header">
+			<div class="works__intro">
+				<h2 class="works__title" id="works-heading"><span data-i18n="works-first">Selected</span><span class="works__title-accent" data-i18n="works-accent">Works</span></h2>
+				<p class="works__period"><span class="works__period-accent">(</span>2023/26<span class="works__period-accent">©)</span></p>
+			</div>
+			<div class="works__controls">
+				<button class="works__arrow" type="button" data-works-prev aria-label="Previous work" aria-controls="works-track" disabled>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg>
+				</button>
+				<button class="works__arrow" type="button" data-works-next aria-label="Next work" aria-controls="works-track">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+				</button>
+			</div>
+		</div>
+
+		<div class="works__slider" data-works-slider role="region" aria-roledescription="carousel" aria-label="Selected works">
+			<div class="works__track" id="works-track" data-works-track>
+				{projects.map((project) => (
+					<a class="works__card" href={project.href} aria-label={`View ${project.title} project`}>
+						<div class="works__browser">
+							<img class="works__browser-frame" src="/images/works/work-browser.svg" alt="" width="410" height="350" aria-hidden="true" draggable="false" />
+							<div class="works__project-media" aria-hidden="true"><div class="works__project-image" style={`background-image: url('${project.image}')`}></div></div>
+							<span class="works__project-name" data-i18n={project.categoryKey}>{project.category}</span>
+							<span class="works__project-arrow" aria-hidden="true"><img src="/images/works/work-arrow.png" alt="" width="73" height="50" /></span>
+						</div>
+					</a>
+				))}
+			</div>
+		</div>
+
+		<div class="works__footer">
+			<a class="works__all-link site-header__cta" href="/works">All Works</a>
+		</div>
+	</div>
+</section>
+
+<script>
+	// Card slider: arrows move the scroll-snap track by one card.
+	document.querySelectorAll<HTMLElement>('[data-works-slider]').forEach((slider) => {
+		const root = slider.closest('.works') ?? document;
+		const track = slider.querySelector<HTMLElement>('[data-works-track]');
+		const prev = root.querySelector<HTMLButtonElement>('[data-works-prev]');
+		const next = root.querySelector<HTMLButtonElement>('[data-works-next]');
+		if (!track || !prev || !next) return;
+
+		const step = () => {
+			const card = track.querySelector<HTMLElement>('.works__card');
+			const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+			return (card?.getBoundingClientRect().width ?? track.clientWidth) + gap;
+		};
+
+		const update = () => {
+			const max = track.scrollWidth - track.clientWidth;
+			prev.disabled = track.scrollLeft <= 4;
+			next.disabled = track.scrollLeft >= max - 4;
+		};
+
+		const move = (dir: 1 | -1) => {
+			const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			track.scrollBy({ left: dir * step(), behavior: reduce ? 'auto' : 'smooth' });
+		};
+
+		prev.addEventListener('click', () => move(-1));
+		next.addEventListener('click', () => move(1));
+		track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+		window.addEventListener('resize', update);
+		update();
+	});
+</script>

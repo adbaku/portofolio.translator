@@ -1,0 +1,130 @@
+---
+import '../styles/global.css';
+import SocialSprite from '../components/SocialSprite.astro';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = 'Subtitle translator and editorial designer based in Semarang, Indonesia.' } = Astro.props;
+const siteName = 'Adiyoso Bagus Kumolo';
+const pageTitle = title === siteName ? `${siteName} | Portfolio` : `${title} | ${siteName}`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta name="theme-color" content="#111111" />
+		<title>{pageTitle}</title>
+	</head>
+	<body>
+		<SocialSprite />
+		<div class="page-bg" aria-hidden="true"></div>
+		<main><slot /></main>
+		<script is:inline>
+			(() => {
+				const copy = {
+					en: {
+						'hero-location':'Based in Semarang, Indonesia.',
+						'hero-title':'Hi, I’m Adi :)',
+						'hero-role':'Subtitle Translator',
+						'hero-desc':'I translate and timecode subtitles with high precision, while designing aesthetic and readable editorial layouts to deliver a seamless and engaging visual experience.',
+						'about-hello':'Hi there,','about-name':'I’m Adiyoso Bagus Kumolo','about-hero-desc':'I’m a subtitle translator and editorial designer passionate about precise multilingual storytelling and thoughtful editorial layouts.','about-label':'About Me',
+						'about-headline':'I’m a subtitle translator and editorial designer passionate about crafting precise, visually engaging, and seamless multilingual experiences that connect stories with audiences.',
+						'story-title':'My Story©',
+						'story-p1':'My journey in subtitle translation began with a deep appreciation for films and dramas, driven by the desire to bridge stories across languages in a meaningful way. Over time, that precision in syncing dialogue with visual rhythm naturally evolved into editorial design, where I developed a strategic approach focused on clean layouts, readability, and functional aesthetics.',
+						'story-p2':'I have worked on diverse projects spanning subtitle translation and editorial layout design, consistently striving to deliver work that is accurate, visually engaging, and faithful to the tone of every story and client identity.',
+						'experience-title':'My Experience',
+						'works-first':'Selected','works-accent':'Works',
+						'services-first':'Core','services-accent':'Services',
+						'service-1-title':'Subtitle Translation','service-1-desc':'Translating film and drama dialogue naturally with accurate context and smooth readability aligned to the story’s pace.',
+						'service-2-title':'Proofreading','service-2-desc':'Refining grammar, spelling, terminology consistency, and timing accuracy so text is polished and ready for release.',
+						'service-3-title':'Graphic Design','service-3-desc':'Crafting clean, structured, and aesthetic layouts and visuals that strengthen identity and content readability.',
+						'cta-eyebrow':'Have a Project in Mind?',
+						'cta-first':'Let’s','cta-accent':'Work','cta-bottom':'Together',
+						'cta-button':'Get in touch',
+						'footer-desc':'Translating stories and shaping editorial layouts with precision, clarity, and visual purpose.',
+						'contact-intro':'Tell me about your project<br>I usually reply within 24 hours.',
+						'contact-location':'Semarang, Central Java<br>Indonesia',
+						'nav-contact':'Get in Touch',
+						'work-category-1':'Subtitle Translator','work-category-2':'Subtitle Timecoder','work-category-3':'Editorial Design',
+						'directory-title':'Selected <strong>Works</strong>','directory-desc':'Subtitle translation, subtitle timecoding, and editorial design projects.',
+						'detail-client-label':'Client:','detail-service-label':'Service:','detail-tool-label':'Tool:','detail-project-details':'Project Details','detail-overview-title':'Project <strong>Overview</strong>','detail-final-result':'Final Result','detail-results-title':'Final <strong>Results</strong>',
+						'project-bagikuy-overview':'For Bagikuy, I helped translate a 10-episode Japanese drama into Indonesian. The project included contextual cross-cultural dialogue translation and a clean, readable subtitle presentation to ensure viewer comfort.',
+						'project-bagikuy-results':'The subtitle translation project for Bagikuy resulted in a natural, immersive viewing experience that stays true to the original emotions of the story.',
+						'project-bagikuy-outcome-1':'Translator’s notes','project-bagikuy-outcome-2':'Consistent casual language','project-bagikuy-outcome-3':'Grammar review and proofreading',
+						'project-kakkofun-overview':'For Kakkofun, I assisted with subtitle timecoding for several Japanese films into Indonesian. The work included accurate subtitle durations, frame-by-frame synchronization with dialogue, and reading-rhythm adjustments for viewer comfort.',
+						'project-kakkofun-results':'The subtitle timecoding project for Kakkofun resulted in precise reading tempo, seamless narrative flow, and a cinematic experience without distracting subtitle delays or overly fast text.',
+						'project-kakkofun-outcome-1':'Accurate subtitle timing','project-kakkofun-outcome-2':'Frame-by-frame synchronization','project-kakkofun-outcome-3':'Comfortable reading rhythm',
+						'project-nuansa-overview':'For Nuansa, I assisted with campus magazine design. The project covered visual design from the cover through the full magazine layout, including typography, structured grids, illustrations, and photography.',
+						'project-nuansa-results':'The magazine design project for Nuansa resulted in an aesthetic, professional, and readable visual presentation that communicates editorial content effectively.',
+						'project-nuansa-outcome-1':'Harmonious typography','project-nuansa-outcome-2':'Structured page grids','project-nuansa-outcome-3':'Cohesive editorial visuals',
+						'nav-home':'Home','nav-about':'About','nav-works':'Works','nav-contact-page':'Contact','exp-role-1':'Subtitle Translator','exp-role-2':'Field Production Assistant','exp-role-3':'Administration Staff','exp-desc-1':'Translated and localized Japanese audio and dialogue into natural, contextually accurate Indonesian subtitles for Japanese films and television dramas.','exp-desc-2':'Oversaw farm operations and delegated tasks to workers to help ensure smooth daily operations.','exp-desc-3':'Managed office administration, including cooperation proposal letters, invoices, and related documents.'
+					},
+					id: {
+						'hero-location':'Berbasis di Semarang, Indonesia.',
+						'hero-title':'Hai, saya Adi :)',
+						'hero-role':'Penerjemah Subtitle',
+						'hero-desc':'Saya menerjemahkan dan menyelaraskan subtitle dengan presisi tinggi, serta merancang tata letak editorial yang estetis dan mudah dibaca untuk menghadirkan pengalaman visual yang selaras dan berkualitas.',
+						'about-hello':'Halo,','about-name':'Saya Adiyoso Bagus Kumolo','about-hero-desc':'Saya seorang penerjemah subtitle dan desainer editorial yang berfokus pada penyampaian cerita multibahasa secara presisi dan tata letak editorial yang terarah.','about-label':'Tentang Saya',
+						'about-headline':'Saya seorang penerjemah subtitle dan desainer editorial yang bersemangat menyajikan konten multibahasa yang presisi, estetis, dan bermakna agar cerita terhubung erat dengan penonton.',
+						'story-title':'Cerita Saya©',
+						'story-p1':'Perjalanan saya di dunia penerjemahan subtitle bermula dari kecintaan terhadap film dan drama, serta dorongan untuk menjembatani cerita lintas bahasa secara bermakna. Seiring waktu, ketelitian menyelaraskan dialog dengan ritme visual turut berkembang menjadi ketertarikan pada desain editorial, dengan pendekatan yang berfokus pada tata letak bersih, keterbacaan, dan estetika fungsional.',
+						'story-p2':'Saya telah menangani berbagai proyek penerjemahan subtitle dan perancangan tata letak editorial, dengan selalu berupaya menghadirkan hasil yang akurat, menarik secara visual, dan selaras dengan nuansa setiap cerita maupun identitas klien.',
+						'experience-title':'Pengalaman Saya',
+						'works-first':'Karya','works-accent':'Pilihan',
+						'services-first':'Layanan','services-accent':'Utama',
+						'service-1-title':'Subtitle Translation','service-1-desc':'Menerjemahkan dialog film dan drama secara natural, akurat secara konteks, dan nyaman dibaca sesuai ritme cerita.',
+						'service-2-title':'Proofreading','service-2-desc':'Meninjau dan merapikan tata bahasa, ejaan, konsistensi istilah, serta ketepatan waktu agar teks siap tayang tanpa cela.',
+						'service-3-title':'Desain Grafis','service-3-desc':'Merancang tata letak dan visual yang bersih, terstruktur, dan estetik untuk memperkuat identitas serta keterbacaan konten.',
+						'cta-eyebrow':'Punya Proyek dalam Pikiran?',
+						'cta-first':'Mari','cta-accent':'Berkarya','cta-bottom':'Bersama',
+						'cta-button':'Hubungi Saya',
+						'footer-desc':'Menerjemahkan cerita dan merancang tata letak editorial dengan presisi, kejelasan, dan tujuan visual.',
+						'contact-intro':'Ceritakan proyek Anda<br>Saya biasanya membalas dalam 24 jam.',
+						'contact-location':'Semarang, Jawa Tengah<br>Indonesia',
+						'nav-contact':'Hubungi Saya',
+						'work-category-1':'Penerjemah Subtitle','work-category-2':'Penyelaras Waktu Subtitle','work-category-3':'Desain Editorial',
+						'directory-title':'Karya <strong>Pilihan</strong>','directory-desc':'Proyek penerjemahan subtitle, penyelarasan waktu subtitle, dan desain editorial.',
+						'detail-client-label':'Klien:','detail-service-label':'Layanan:','detail-tool-label':'Perangkat:','detail-project-details':'Detail Proyek','detail-overview-title':'Gambaran <strong>Proyek</strong>','detail-final-result':'Hasil Akhir','detail-results-title':'Hasil <strong>Akhir</strong>',
+						'project-bagikuy-overview':'Untuk Bagikuy, saya membantu menerjemahkan drama bahasa Jepang sebanyak 10 episode ke bahasa Indonesia. Proyek ini mencakup penerjemahan dialog lintas budaya secara kontekstual serta penyajian subtitle yang bersih dan mudah dibaca demi kenyamanan penonton.',
+						'project-bagikuy-results':'Proyek penerjemahan subtitle untuk Bagikuy menghasilkan pengalaman menonton yang natural dan mendalam, serta tetap selaras dengan emosi asli cerita.',
+						'project-bagikuy-outcome-1':'Penambahan catatan penerjemah','project-bagikuy-outcome-2':'Penggunaan bahasa kasual yang konsisten','project-bagikuy-outcome-3':'Peninjauan tata bahasa dan proofreading',
+						'project-kakkofun-overview':'Untuk Kakkofun, saya membantu penyelarasan waktu subtitle beberapa film bahasa Jepang ke bahasa Indonesia. Pekerjaan ini mencakup penyesuaian durasi teks, sinkronisasi frame demi frame dengan dialog, serta pengaturan ritme baca demi kenyamanan penonton.',
+						'project-kakkofun-results':'Proyek penyelarasan waktu subtitle untuk Kakkofun menghasilkan tempo pembacaan yang presisi, alur naratif yang mulus, dan pengalaman sinematik tanpa gangguan keterlambatan atau kecepatan teks.',
+						'project-kakkofun-outcome-1':'Pengaturan waktu subtitle yang akurat','project-kakkofun-outcome-2':'Sinkronisasi frame demi frame','project-kakkofun-outcome-3':'Ritme membaca yang nyaman',
+						'project-nuansa-overview':'Untuk Nuansa, saya membantu desain majalah kampus. Proyek ini mencakup perancangan visual dari sampul hingga tata letak seluruh halaman, termasuk pemilihan tipografi, pengaturan grid, serta pengolahan ilustrasi dan foto.',
+						'project-nuansa-results':'Proyek desain majalah untuk Nuansa menghasilkan tampilan visual yang estetis, profesional, mudah dibaca, serta mampu menyampaikan esensi konten editorial secara efektif.',
+						'project-nuansa-outcome-1':'Tipografi yang selaras','project-nuansa-outcome-2':'Grid halaman yang terstruktur','project-nuansa-outcome-3':'Visual editorial yang konsisten',
+						'nav-home':'Beranda','nav-about':'Tentang Saya','nav-works':'Karya','nav-contact-page':'Kontak','exp-role-1':'Penerjemah Subtitle','exp-role-2':'Asisten Produksi Lapangan','exp-role-3':'Staf Administrasi','exp-desc-1':'Menerjemahkan dan melokalisasi audio serta dialog bahasa Jepang menjadi subtitle bahasa Indonesia yang natural dan akurat secara kontekstual untuk film dan drama televisi Jepang.','exp-desc-2':'Mengawasi fungsi pertanian dan mendelegasikan tugas kepada pekerja untuk memastikan operasional harian berjalan lancar.','exp-desc-3':'Mengelola administrasi kantor, termasuk surat penawaran kerja sama, faktur, dan dokumen terkait.'
+					}
+				};
+				const applyLanguage = (lang) => {
+					document.documentElement.lang = lang === 'id' ? 'id' : 'en';
+					document.querySelectorAll('[data-i18n]').forEach((el) => {
+						const value = copy[lang]?.[el.dataset.i18n];
+						if (value) el.innerHTML = value;
+					});
+					document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+						const [attr,key] = el.dataset.i18nAttr.split(':');
+						const value = copy[lang]?.[key];
+						if (value) el.setAttribute(attr,value);
+					});
+				};
+				document.addEventListener('change', (event) => {
+					if (event.target.matches('[data-language-select]')) applyLanguage(event.target.value);
+				});
+				applyLanguage('en');
+			})();
+		</script>
+	</body>
+</html>

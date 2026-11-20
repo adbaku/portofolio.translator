@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import SiteNavbar from '../../components/SiteNavbar.astro';
+import { projects } from '../../data/projects';
+
+
+export function getStaticPaths() {
+	return Object.entries(projects).map(([slug, project]) => ({ params: { slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<BaseLayout title={`${project.client} — ${project.service}`} description={`${project.service} project for ${project.client} by Adiyoso Bagus Kumolo.`}>
+	<article class="work-detail">
+		<SiteNavbar class="work-detail__nav" />
+		<header class="work-detail__hero container">
+			<div class="work-detail__hero-media">
+				<img class="work-detail__hero-image" src={project.heroImage} alt={`${project.client} project`} width="1200" height="800" decoding="async" />
+				<span class="work-detail__pill work-detail__hero-label">{project.client}</span>
+			</div>
+			<div class="work-detail__meta">
+				<p><span data-i18n="detail-client-label">Client:</span> {project.client}</p>
+				<p><span data-i18n="detail-service-label">Service:</span> {project.service}</p>
+				<p><span data-i18n="detail-tool-label">Tool:</span> {project.tool}</p>
+			</div>
+		</header>
+		<section class="work-detail__overview container" aria-labelledby="work-overview-title">
+			<div class="work-detail__overview-copy">
+				<span class="work-detail__pill" data-i18n="detail-project-details">Project Details</span>
+				<h1 id="work-overview-title" data-i18n="detail-overview-title">Project <strong>Overview</strong></h1>
+				<p data-i18n={`project-${project.key}-overview`}>{project.overview}</p>
+			</div>
+			<img class="work-detail__overview-image" src={project.gallery[0]} alt={`${project.client} project detail`} width="1366" height="728" loading="lazy" decoding="async" />
+		</section>
+		<section class="work-detail__gallery container" aria-label={`${project.client} project gallery`}>
+			{project.gallery.slice(1).map((image, index) => <img src={image} alt={`${project.client} project visual ${index + 2}`} loading="lazy" decoding="async" />)}
+		</section>
+		<section class="work-detail__results container" aria-labelledby="work-results-title">
+			<div class="work-detail__results-copy">
+				<span class="work-detail__pill" data-i18n="detail-final-result">Final Result</span>
+				<h2 id="work-results-title" data-i18n="detail-results-title">Final <strong>Results</strong></h2>
+				<p data-i18n={`project-${project.key}-results`}>{project.results}</p>
+			</div>
+			<ul class="work-detail__results-list">{project.outcomes.map((outcome, index) => <li data-i18n={`project-${project.key}-outcome-${index + 1}`}>{outcome}</li>)}</ul>
+			<img class="work-detail__results-image" src={project.finalImage} alt={`${project.client} final result`} width="1366" height="768" loading="lazy" decoding="async" />
+		</section>
+	</article>
+	<Footer />
+</BaseLayout>

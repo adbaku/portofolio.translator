@@ -4744,3 +4744,22 @@ p {
 	}
 }
 
+/* About hero (HP): susun LinkedIn, lokasi, dan scroll ke bawah agar tidak bertabrakan */
+@media (max-width: 560px) {
+	.about-hero__bottom {
+		grid-template-columns: 1fr;
+		justify-items: center;
+		row-gap: 1.25rem;
+	}
+
+	.about-hero__socials,
+	.about-hero__location,
+	.about-hero__scroll {
+		grid-column: 1;
+		justify-self: center;
+	}
+
+	.about-hero__socials { grid-row: 1; }
+	.about-hero__location { grid-row: 2; }
+	.about-hero__scroll { grid-row: 3; }
+}

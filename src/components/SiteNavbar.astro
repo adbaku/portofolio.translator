@@ -11,11 +11,9 @@ const navClass = ['site-header__bar', 'container', className].filter(Boolean).jo
 		</span>
 	</a>
 	<div class="site-header__nav-actions">
-		<label class="language-picker" aria-label="Choose language">
-			<select data-language-select aria-label="Choose language">
-				<option value="en" selected>ENG</option>
-				<option value="id">IDN</option>
-			</select>
-		</label>
+		<div class="lang-toggle" role="group" aria-label="Choose language">
+			<button type="button" class="lang-toggle__btn is-active" data-lang="en" aria-pressed="true">EN</button>
+			<button type="button" class="lang-toggle__btn" data-lang="id" aria-pressed="false">ID</button>
+		</div>
 	</div>
 </nav>

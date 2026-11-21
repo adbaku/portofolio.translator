@@ -120,8 +120,15 @@ const pageTitle = title === siteName ? `${siteName} | Portfolio` : `${title} | $
 						if (value) el.setAttribute(attr,value);
 					});
 				};
-				document.addEventListener('change', (event) => {
-					if (event.target.matches('[data-language-select]')) applyLanguage(event.target.value);
+				document.addEventListener('click', (event) => {
+					const btn = event.target.closest('[data-lang]');
+					if (!btn) return;
+					applyLanguage(btn.dataset.lang);
+					document.querySelectorAll('[data-lang]').forEach((b) => {
+						const on = b === btn;
+						b.classList.toggle('is-active', on);
+						b.setAttribute('aria-pressed', String(on));
+					});
 				});
 				applyLanguage('en');
 			})();

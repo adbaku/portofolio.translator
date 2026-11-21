@@ -1,4 +1,4 @@
-# Michael
+# Adiyoso
 
 **Michael** is an Astro template for designer portfolios. It includes Home, About, Works, and Contact pages, with a typed content collection for portfolio case studies (`work-01` … `work-04`).
 
